@@ -1,4 +1,8 @@
 
+import dns from 'dns'
+
+dns.setServers(['8.8.8.8', '8.8.4.4'])
+
 import express from 'express'
 import cors from 'cors'
 import dotenv from 'dotenv'
@@ -32,6 +36,7 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
 app.get('/', (req, res) => {
   res.json({ message: 'CampusConnect API is running' })
 })
+
 app.use('/api/dashboard', dashboardRoutes)
 app.use('/api/auth', authRoutes)
 app.use('/api/events', eventRoutes)
