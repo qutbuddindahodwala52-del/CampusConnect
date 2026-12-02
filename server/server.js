@@ -26,7 +26,10 @@ const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
 app.use(cors({
-  origin: 'http://localhost:5173'
+  origin: [
+    'http://localhost:5173',
+    'https://campus-connect-blqmmb1be-park-ease6.vercel.app'
+  ]
 }))
 
 app.use(express.json())
