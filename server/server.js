@@ -25,13 +25,17 @@ const app = express()
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
-app.use(cors({
+const corsOptions = {
   origin: [
     'http://localhost:5173',
     'https://campus-connect-blqmmb1be-park-ease6.vercel.app',
     'https://campus-connect-nine-liard.vercel.app'
-  ]
-}))
+  ],
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}
+
+app.use(cors(corsOptions))
 
 app.use(express.json())
 
