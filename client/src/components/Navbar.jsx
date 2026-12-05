@@ -1,9 +1,16 @@
 
-import { Search, Bell, ChevronDown, LogOut } from 'lucide-react'
+import {
+  Menu,
+  Search,
+  Bell,
+  ChevronDown,
+  LogOut
+} from 'lucide-react'
+
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
-function Navbar() {
+function Navbar({ openSidebar }) {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
 
@@ -15,9 +22,20 @@ function Navbar() {
   return (
     <header className="navbar-top">
 
-      <div>
-        <h5>Dashboard</h5>
-        <p>Welcome back! Here's what's happening on campus.</p>
+      <div className="navbar-left">
+
+        <button
+          className="menu-button"
+          onClick={openSidebar}
+        >
+          <Menu size={22} />
+        </button>
+
+        <div>
+          <h5>Dashboard</h5>
+          <p>Welcome back! Here's what's happening on campus.</p>
+        </div>
+
       </div>
 
       <div className="navbar-actions">
@@ -33,6 +51,7 @@ function Navbar() {
         </button>
 
         <div className="profile">
+
           <div className="profile-avatar">
             {user?.name?.charAt(0).toUpperCase() || 'U'}
           </div>
@@ -43,9 +62,14 @@ function Navbar() {
           </div>
 
           <ChevronDown size={16} />
+
         </div>
 
-        <button className="logout-btn" onClick={handleLogout}>
+        <button
+          className="logout-btn"
+          onClick={handleLogout}
+          title="Logout"
+        >
           <LogOut size={17} />
           Logout
         </button>

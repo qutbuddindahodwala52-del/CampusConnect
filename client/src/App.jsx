@@ -1,4 +1,6 @@
 
+import { useState } from 'react'
+
 import {
   BrowserRouter,
   Routes,
@@ -22,16 +24,28 @@ import LostFound from './pages/LostFound'
 
 import './App.css'
 
-// Common Layout for Dashboard Pages
 function MainLayout() {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+
+  const openSidebar = () => setIsSidebarOpen(true)
+  const closeSidebar = () => setIsSidebarOpen(false)
+
   return (
     <div className="app-layout">
-      <Sidebar />
+
+      <Sidebar
+        isOpen={isSidebarOpen}
+        closeSidebar={closeSidebar}
+      />
 
       <main className="main-content">
-        <Navbar />
+
+        <Navbar openSidebar={openSidebar} />
+
         <Outlet />
+
       </main>
+
     </div>
   )
 }
@@ -41,11 +55,9 @@ function App() {
     <BrowserRouter>
       <Routes>
 
-        {/* Public Routes */}
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
 
-        {/* Protected Routes */}
         <Route element={<ProtectedRoute />}>
           <Route element={<MainLayout />}>
 
@@ -55,10 +67,10 @@ function App() {
             <Route path="/complaints" element={<Complaints />} />
             <Route path="/lost-found" element={<LostFound />} />
             <Route path="/about" element={<About />} />
+
           </Route>
         </Route>
 
-        {/* Unknown Routes */}
         <Route path="*" element={<Navigate to="/login" replace />} />
 
       </Routes>
